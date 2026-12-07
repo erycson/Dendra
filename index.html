@@ -275,6 +275,53 @@
   </figure>
 </section>
 
+<!-- NPC CAPACITY -->
+<section id="npcs" class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10 scroll-mt-14">
+  <div class="mx-auto max-w-5xl px-4 py-24">
+    <div class="reveal max-w-3xl">
+      <p class="kicker text-teal">Characters per GPU</p>
+      <h2 class="h2">How many characters fit in one RTX 3090 (24 GB)</h2>
+      <p class="lead">Measured on one RTX 3090. The GPU keeps the characters that are talking; the rest wait in system RAM and come back when they speak.</p>
+    </div>
+    <div class="grid sm:grid-cols-4 gap-5 mt-10">
+      <div class="mini reveal text-center"><p class="stat text-4xl">4,096</p><p class="stat-cap">characters resident on the GPU at once, measured (~8 GB of memory)</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">~2 MB</p><p class="stat-cap">of memory per character (2,048 positions of recent context)</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">~645</p><p class="stat-cap">tokens per second available to each resident character, ~200× human speech</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">≤85 mW</p><p class="stat-cap">per character at most, using the card's full 350 W power limit</p></div>
+    </div>
+    <div class="calc mini reveal mt-10" id="calc" data-lang="en">
+      <h3 class="h3">Estimate for your game</h3>
+      <p class="text-sm opacity-80">Most characters are quiet at any given moment. Move the sliders to see how many characters one RTX 3090 can keep alive.</p>
+      <label class="calc-row"><span>System RAM</span><input type="range" id="c-ram" min="16" max="256" step="16" value="64"><b id="v-ram"></b></label>
+      <label class="calc-row"><span>Characters talking at the same time</span><input type="range" id="c-share" min="1" max="100" step="1" value="10"><b id="v-share"></b></label>
+      <label class="calc-row"><span>Tokens per second while talking</span><input type="range" id="c-rate" min="1" max="30" step="1" value="4"><b id="v-rate"></b></label>
+      <div class="calc-out">
+        <p class="stat text-5xl text-teal" id="c-out">—</p>
+        <p class="stat-cap" id="c-why" data-ram="characters · limited by system RAM, not by the GPU" data-cpu="characters · limited by GPU throughput"></p>
+      </div>
+      <p class="note">Estimate from measured numbers: 2.64 M tokens/s, ~2 MB per character, 16 GB of RAM kept for the system. Moving memory between RAM and GPU is built but its speed is not yet measured.</p>
+    </div>
+    <div class="mt-12 reveal overflow-x-auto">
+      <table class="tbl">
+        <caption class="text-left mb-3 font-display text-xl">Throughput on one RTX 3090</caption>
+        <thead><tr><th>Model</th><th>Size</th><th>Characters or users at once</th><th>Tokens per second (total)</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Dendra Teo</td><td>millions of parameters</td><td class="num">4,096</td><td class="num">2,640,000</td></tr>
+          <tr><td>Llama 3.1 8B (FP16) · <a class="underline" href="https://www.theregister.com/2024/08/23/3090_ai_benchmark/">Backprop, 2024</a></td><td>8B</td><td class="num">100</td><td class="num">~1,300</td></tr>
+          <tr><td>Qwen2.5 7B (vLLM) · <a class="underline" href="https://www.runpod.io/articles/guides/best-gpu-for-llm-inference">Runpod, 2026</a></td><td>7B</td><td class="num">load test</td><td class="num">~50 per user</td></tr>
+          <tr><td>2026 on-device NPC demos (Ubisoft, Krafton)</td><td>2–4B</td><td class="num">1</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Not a quality comparison: the large models know far more. The point is the other end of the scale: a tiny model with compact memory per character serves thousands of characters on hardware where an 8B model serves about a hundred users.</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <div class="mini reveal"><h3 class="h3 text-amber">Learn a new subject</h3><p class="stat text-3xl">seconds</p><p>One read, zero training steps: 83–91% of taught answers available right away. A usual LLM needs a fine-tuning run.</p></div>
+      <div class="mini reveal"><h3 class="h3 text-amber">Consolidate without old data</h3><p class="stat text-3xl">12×</p><p>fewer training steps than retraining on old + new data, keeping old subjects at ~70% (retraining: ~74%).</p></div>
+      <div class="mini reveal"><h3 class="h3 text-amber">Training speed</h3><p class="stat text-3xl">~640k</p><p>tokens per second when training the reference small model (26.7 steps/s), +59% from the separate data pipeline.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- LANDSCAPE -->
 <section class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10">
   <div class="mx-auto max-w-5xl px-4 py-24">

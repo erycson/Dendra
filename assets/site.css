@@ -90,3 +90,10 @@ h1, h2, h3, .font-display { font-family: "Space Grotesk", system-ui, sans-serif;
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js-reveal { opacity: 1; transform: none; }
 }
+
+/* NPC calculator */
+.calc-row { display: grid; grid-template-columns: minmax(10rem, 18rem) 1fr 5rem; gap: .8rem; align-items: center; margin: 1rem 0; font-size: .95rem; }
+.calc-row input { accent-color: #6fe3d2; width: 100%; }
+.calc-row b { font-family: "JetBrains Mono", monospace; text-align: right; }
+.calc-out { margin-top: 1.2rem; text-align: center; }
+@media (max-width: 560px) { .calc-row { grid-template-columns: 1fr 4.5rem; } .calc-row span { grid-column: 1 / -1; } }

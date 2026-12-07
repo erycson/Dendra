@@ -275,6 +275,53 @@
   </figure>
 </section>
 
+<!-- NPC CAPACITY -->
+<section id="npcs" class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10 scroll-mt-14">
+  <div class="mx-auto max-w-5xl px-4 py-24">
+    <div class="reveal max-w-3xl">
+      <p class="kicker text-teal">Personagens por GPU</p>
+      <h2 class="h2">Quantos personagens cabem numa RTX 3090 (24 GB)</h2>
+      <p class="lead">Medido numa RTX 3090. A GPU guarda os personagens que estão falando; os outros esperam na RAM do sistema e voltam quando falam.</p>
+    </div>
+    <div class="grid sm:grid-cols-4 gap-5 mt-10">
+      <div class="mini reveal text-center"><p class="stat text-4xl">4,096</p><p class="stat-cap">personagens residentes na GPU ao mesmo tempo, medido (~8 GB de memória)</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">~2 MB</p><p class="stat-cap">de memória por personagem (2.048 posições de contexto recente)</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">~645</p><p class="stat-cap">tokens por segundo disponíveis para cada personagem residente, ~200× a fala humana</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">≤85 mW</p><p class="stat-cap">por personagem no máximo, usando o limite total de 350 W da placa</p></div>
+    </div>
+    <div class="calc mini reveal mt-10" id="calc" data-lang="pt">
+      <h3 class="h3">Estimativa para o seu jogo</h3>
+      <p class="text-sm opacity-80">A maioria dos personagens está calada a cada momento. Mexa nos controles para ver quantos personagens uma RTX 3090 mantém vivos.</p>
+      <label class="calc-row"><span>RAM do sistema</span><input type="range" id="c-ram" min="16" max="256" step="16" value="64"><b id="v-ram"></b></label>
+      <label class="calc-row"><span>Personagens falando ao mesmo tempo</span><input type="range" id="c-share" min="1" max="100" step="1" value="10"><b id="v-share"></b></label>
+      <label class="calc-row"><span>Tokens por segundo ao falar</span><input type="range" id="c-rate" min="1" max="30" step="1" value="4"><b id="v-rate"></b></label>
+      <div class="calc-out">
+        <p class="stat text-5xl text-teal" id="c-out">—</p>
+        <p class="stat-cap" id="c-why" data-ram="personagens · limitado pela RAM do sistema, não pela GPU" data-cpu="personagens · limitado pela vazão da GPU"></p>
+      </div>
+      <p class="note">Estimativa a partir de números medidos: 2,64 M tokens/s, ~2 MB por personagem, 16 GB de RAM reservados ao sistema. A troca de memória entre RAM e GPU está pronta, mas a velocidade dela ainda não foi medida.</p>
+    </div>
+    <div class="mt-12 reveal overflow-x-auto">
+      <table class="tbl">
+        <caption class="text-left mb-3 font-display text-xl">Vazão numa RTX 3090</caption>
+        <thead><tr><th>Modelo</th><th>Tamanho</th><th>Personagens ou usuários ao mesmo tempo</th><th>Tokens por segundo (total)</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Dendra Teo</td><td>milhões de parâmetros</td><td class="num">4,096</td><td class="num">2,640,000</td></tr>
+          <tr><td>Llama 3.1 8B (FP16) · <a class="underline" href="https://www.theregister.com/2024/08/23/3090_ai_benchmark/">Backprop, 2024</a></td><td>8B</td><td class="num">100</td><td class="num">~1,300</td></tr>
+          <tr><td>Qwen2.5 7B (vLLM) · <a class="underline" href="https://www.runpod.io/articles/guides/best-gpu-for-llm-inference">Runpod, 2026</a></td><td>7B</td><td class="num">teste de carga</td><td class="num">~50 por usuário</td></tr>
+          <tr><td>Demos de NPC no aparelho em 2026 (Ubisoft, Krafton)</td><td>2–4B</td><td class="num">1</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Não é comparação de qualidade: os modelos grandes sabem muito mais. O ponto é o outro extremo da escala: um modelo minúsculo com memória compacta por personagem atende milhares de personagens no mesmo hardware em que um modelo de 8B atende cerca de cem usuários.</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <div class="mini reveal"><h3 class="h3 text-amber">Aprender um assunto novo</h3><p class="stat text-3xl">segundos</p><p>Uma leitura, zero passos de treino: 83–91% das respostas ensinadas disponíveis na hora. Uma LLM comum precisa de uma rodada de ajuste fino.</p></div>
+      <div class="mini reveal"><h3 class="h3 text-amber">Consolidar sem dados antigos</h3><p class="stat text-3xl">12×</p><p>menos passos de treino que retreinar com dados antigos + novos, mantendo os assuntos antigos em ~70% (retreino: ~74%).</p></div>
+      <div class="mini reveal"><h3 class="h3 text-amber">Velocidade de treino</h3><p class="stat text-3xl">~640k</p><p>tokens por segundo no treino do modelo pequeno de referência (26,7 passos/s), +59% com a preparação de dados à parte.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- LANDSCAPE -->
 <section class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10">
   <div class="mx-auto max-w-5xl px-4 py-24">

@@ -275,6 +275,53 @@
   </figure>
 </section>
 
+<!-- NPC CAPACITY -->
+<section id="npcs" class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10 scroll-mt-14">
+  <div class="mx-auto max-w-5xl px-4 py-24">
+    <div class="reveal max-w-3xl">
+      <p class="kicker text-teal">{{np_kicker}}</p>
+      <h2 class="h2">{{np_title}}</h2>
+      <p class="lead">{{np_intro}}</p>
+    </div>
+    <div class="grid sm:grid-cols-4 gap-5 mt-10">
+      <div class="mini reveal text-center"><p class="stat text-4xl">4,096</p><p class="stat-cap">{{np_s1}}</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">~2 MB</p><p class="stat-cap">{{np_s2}}</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">~645</p><p class="stat-cap">{{np_s3}}</p></div>
+      <div class="mini reveal text-center"><p class="stat text-4xl">≤85 mW</p><p class="stat-cap">{{np_s4}}</p></div>
+    </div>
+    <div class="calc mini reveal mt-10" id="calc" data-lang="{{lang}}">
+      <h3 class="h3">{{np_calc_t}}</h3>
+      <p class="text-sm opacity-80">{{np_calc_p}}</p>
+      <label class="calc-row"><span>{{np_ram}}</span><input type="range" id="c-ram" min="16" max="256" step="16" value="64"><b id="v-ram"></b></label>
+      <label class="calc-row"><span>{{np_share}}</span><input type="range" id="c-share" min="1" max="100" step="1" value="10"><b id="v-share"></b></label>
+      <label class="calc-row"><span>{{np_rate}}</span><input type="range" id="c-rate" min="1" max="30" step="1" value="4"><b id="v-rate"></b></label>
+      <div class="calc-out">
+        <p class="stat text-5xl text-teal" id="c-out">—</p>
+        <p class="stat-cap" id="c-why" data-ram="{{np_lim_ram}}" data-cpu="{{np_lim_cpu}}"></p>
+      </div>
+      <p class="note">{{np_calc_n}}</p>
+    </div>
+    <div class="mt-12 reveal overflow-x-auto">
+      <table class="tbl">
+        <caption class="text-left mb-3 font-display text-xl">{{cmp_tbl_t}}</caption>
+        <thead><tr><th>{{cmp_h1}}</th><th>{{cmp_h2}}</th><th>{{cmp_h3}}</th><th>{{cmp_h4}}</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Dendra Teo</td><td>{{cmp_r1_size}}</td><td class="num">4,096</td><td class="num">2,640,000</td></tr>
+          <tr><td>Llama 3.1 8B (FP16) · <a class="underline" href="https://www.theregister.com/2024/08/23/3090_ai_benchmark/">Backprop, 2024</a></td><td>8B</td><td class="num">100</td><td class="num">~1,300</td></tr>
+          <tr><td>Qwen2.5 7B (vLLM) · <a class="underline" href="https://www.runpod.io/articles/guides/best-gpu-for-llm-inference">Runpod, 2026</a></td><td>7B</td><td class="num">{{cmp_r3_users}}</td><td class="num">~50 {{cmp_per_user}}</td></tr>
+          <tr><td>{{cmp_r4}}</td><td>2–4B</td><td class="num">1</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">{{cmp_tbl_n}}</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <div class="mini reveal"><h3 class="h3 text-amber">{{tr1_t}}</h3><p class="stat text-3xl">{{tr1_v}}</p><p>{{tr1_p}}</p></div>
+      <div class="mini reveal"><h3 class="h3 text-amber">{{tr2_t}}</h3><p class="stat text-3xl">12×</p><p>{{tr2_p}}</p></div>
+      <div class="mini reveal"><h3 class="h3 text-amber">{{tr3_t}}</h3><p class="stat text-3xl">~640k</p><p>{{tr3_p}}</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- LANDSCAPE -->
 <section class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10">
   <div class="mx-auto max-w-5xl px-4 py-24">

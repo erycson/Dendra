@@ -26,6 +26,22 @@
     }, { passive: true });
   }
 
+  // ---- NPC calculator: min(characters that fit parked in RAM, characters the measured throughput can feed) ----
+  const calc = document.getElementById("calc");
+  if (calc) {
+    const TPUT = 2.64e6, MB = 2, OS_GB = 16, RES = 4096, fmt = new Intl.NumberFormat(calc.dataset.lang);
+    const $ = id => document.getElementById(id), why = $("c-why");
+    const upd = () => {
+      const ram = +$("c-ram").value, share = +$("c-share").value / 100, rate = +$("c-rate").value;
+      $("v-ram").textContent = ram + " GB"; $("v-share").textContent = Math.round(share * 100) + "%"; $("v-rate").textContent = rate;
+      const byRam = RES + Math.floor((ram - OS_GB) * 1024 / MB), byCpu = Math.floor(TPUT / (share * rate));
+      const n = Math.min(byRam, byCpu);
+      $("c-out").textContent = "~" + fmt.format(Math.round(n / 100) * 100);
+      why.textContent = byRam <= byCpu ? why.dataset.ram : why.dataset.cpu;
+    };
+    ["c-ram", "c-share", "c-rate"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  }
+
   // ---- stage: one SVG redrawn per step ----
   const svg = document.getElementById("stage");
   if (!svg) return;

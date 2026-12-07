@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dendra: modelos de lenguaje que aprenden como un cerebro</title>
+<meta name="description" content="Dendra Foundry entrena modelos de lenguaje pequeños que aprenden con una sola lectura, consolidan durante el sueño sin olvidar y crecen solo cuando lo necesitan. Dendra Teo es un modelo pequeño que da vida a miles de personajes con memoria.">
+<meta name="keywords" content="aprendizaje continuo, olvido catastrófico, modelo de lenguaje pequeño, consolidación en el sueño, IA inspirada en el cerebro, neuronas dispersas, IA para NPC, memoria de personajes, LLM local, PyTorch">
+<link rel="canonical" href="https://erycson.github.io/Dendra/es/">
+<link rel="alternate" hreflang="en" href="https://erycson.github.io/Dendra/">
+<link rel="alternate" hreflang="es" href="https://erycson.github.io/Dendra/es/">
+<link rel="alternate" hreflang="pt" href="https://erycson.github.io/Dendra/pt/">
+<link rel="alternate" hreflang="x-default" href="https://erycson.github.io/Dendra/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dendra">
+<meta property="og:title" content="Dendra: modelos de lenguaje que aprenden como un cerebro">
+<meta property="og:description" content="Dendra Foundry entrena modelos de lenguaje pequeños que aprenden con una sola lectura, consolidan durante el sueño sin olvidar y crecen solo cuando lo necesitan. Dendra Teo es un modelo pequeño que da vida a miles de personajes con memoria.">
+<meta property="og:url" content="https://erycson.github.io/Dendra/es/">
+<meta property="og:image" content="https://erycson.github.io/Dendra/img/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dendra: modelos de lenguaje que aprenden como un cerebro">
+<meta name="twitter:description" content="Dendra Foundry entrena modelos de lenguaje pequeños que aprenden con una sola lectura, consolidan durante el sueño sin olvidar y crecen solo cuando lo necesitan. Dendra Teo es un modelo pequeño que da vida a miles de personajes con memoria.">
+<meta name="twitter:image" content="https://erycson.github.io/Dendra/img/og.jpg">
+<meta name="theme-color" content="#060c18">
+<link rel="icon" href="../img/dot-teal.webp" type="image/webp">
+<link rel="preload" as="image" href="../img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #060c18;
+  --color-ink2: #0b1426;
+  --color-amber: #f5a54a;
+  --color-teal: #6fe3d2;
+  --color-cream: #f4efe4;
+}
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"Dendra","url":"https://erycson.github.io/Dendra/","inLanguage":["en","es","pt"],"description":"Dendra Foundry entrena modelos de lenguaje pequeños que aprenden con una sola lectura, consolidan durante el sueño sin olvidar y crecen solo cuando lo necesitan. Dendra Teo es un modelo pequeño que da vida a miles de personajes con memoria."},
+ {"@type":"SoftwareSourceCode","name":"Dendra Foundry","description":"Framework de entrenamiento inspirado en el cerebro para modelos de lenguaje pequeños: memoria de una lectura, consolidación en el sueño con ensayo soñado, rincones por tema y crecimiento bajo demanda.","programmingLanguage":"Python","runtimePlatform":"PyTorch","codeRepository":"https://github.com/erycson/Dendra","creativeWorkStatus":"In development"},
+ {"@type":"SoftwareApplication","name":"Dendra Teo","applicationCategory":"Small language model","description":"Modelo de lenguaje pequeño entrenado con Dendra Foundry, diseñado para atender a muchos personajes de juego, cada uno con su memoria, desde una red compartida.","creativeWorkStatus":"In training"}
+]}
+</script>
+</head>
+<body class="bg-cream text-slate-800 dark:bg-ink dark:text-slate-200 font-sans antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-teal focus:text-ink focus:px-3 focus:py-2 focus:rounded">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="fixed inset-x-0 top-0 z-40 backdrop-blur bg-cream/80 dark:bg-ink/70 border-b border-slate-900/10 dark:border-white/10">
+  <nav class="mx-auto max-w-6xl px-4 h-14 flex items-center gap-4" aria-label="Principal">
+    <a href="../es/" class="flex items-center gap-2 font-display font-bold text-lg"><img src="../img/dot-teal.webp" alt="" class="w-7 h-7 rounded-full">Dendra</a>
+    <div class="hidden md:flex gap-5 ml-auto text-sm">
+      <a href="#foundry" class="hover:text-amber">Foundry</a><a href="#teo" class="hover:text-teal">Teo</a>
+      <a href="#how" class="hover:text-amber">Cómo funciona</a><a href="#results" class="hover:text-teal">Resultados</a>
+      <a href="#roadmap" class="hover:text-amber">Hoja de ruta</a>
+    </div>
+    <div class="ml-auto md:ml-4 flex items-center gap-2 text-xs font-mono">
+      <a href="../" hreflang="en" class="lang ">EN</a><a href="../es/" hreflang="es" class="lang cur">ES</a><a href="../pt/" hreflang="pt" class="lang ">PT</a>
+      <button id="theme" class="ml-2 w-9 h-9 grid place-items-center rounded-full border border-slate-900/15 dark:border-white/15" aria-label="Cambiar tema claro u oscuro">◐</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero relative min-h-[100svh] overflow-hidden flex items-center pt-14">
+  <div class="hero-bg absolute inset-0" aria-hidden="true"><img src="../img/hero.webp" alt="" class="w-full h-full object-cover object-center opacity-90"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/20 to-ink" aria-hidden="true"></div>
+  <div class="hero-text relative mx-auto max-w-4xl px-4 text-center text-white">
+    <p class="font-mono text-xs tracking-[.25em] uppercase text-teal/90">IA inspirada en el cerebro · en desarrollo</p>
+    <h1 class="mt-4 font-display font-bold text-4xl sm:text-6xl leading-tight">Modelos de lenguaje que aprenden como un cerebro</h1>
+    <p class="mt-5 text-lg sm:text-xl text-slate-200">Lee una vez. Duerme sobre ello. Nunca olvides lo anterior. Crece solo cuando haga falta.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="#foundry" class="btn bg-amber/90 text-ink">Dendra Foundry →</a>
+      <a href="#teo" class="btn bg-teal/90 text-ink">Conoce a Dendra Teo →</a>
+    </div>
+    <p class="mt-10 font-mono text-sm text-slate-300">Dendra Foundry <span class="text-amber">trains</span> Dendra Teo</p>
+  </div>
+  <div class="scroll-hint absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-xs text-slate-400" aria-hidden="true">desliza ↓</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="mx-auto max-w-4xl px-4 py-24 reveal">
+  <p class="kicker text-amber">El problema</p>
+  <h2 class="h2">Los modelos de hoy dejan de aprender el día que termina su entrenamiento.</h2>
+  <p class="lead">Enséñale algo nuevo a un modelo de lenguaje y tiende a borrar lo que sabía. Se llama olvido catastrófico y, en 2026, sigue siendo un problema abierto. La solución habitual es reentrenar con los datos viejos y nuevos juntos: lento, caro y solo posible si guardaste todos los datos viejos.</p>
+  <p class="lead">El cerebro no funciona así. Aprende de una sola experiencia durante el día, la repasa mientras duerme, guarda habilidades distintas en lugares distintos y solo crea conexiones donde hacen falta. Dendra toma esas ideas, una a una, y mide cada una.</p>
+</section>
+
+<!-- TWO PROJECTS -->
+<section class="mx-auto max-w-6xl px-4 pb-24 grid md:grid-cols-2 gap-6">
+  <article id="foundry" class="card reveal bg-[#1f1f1f] text-slate-200 scroll-mt-20">
+    <div class="flex-1">
+      <p class="kicker text-amber">El framework de entrenamiento</p>
+      <h2 class="font-display text-3xl font-bold text-amber">Dendra Foundry</h2>
+      <p class="mt-3">Dendra Foundry enseña a modelos de lenguaje pequeños como aprende un cerebro. Funciona con cualquier modelo de lenguaje causal escrito en PyTorch.</p>
+      <ul class="mt-4 space-y-1 text-sm text-slate-400">
+        <li>◆ Aprende material nuevo con una lectura, sin pasos de entrenamiento</li><li>◆ Consolida durante el sueño, sin guardar datos viejos</li><li>◆ Cada tema en su rincón, crece bajo demanda</li>
+      </ul>
+    </div>
+    <img src="../img/foundry.webp" alt="Neurona ámbar brillante, fundida como metal líquido" loading="lazy" class="card-img">
+  </article>
+  <article id="teo" class="card reveal bg-[#2b3a3f] text-slate-200 scroll-mt-20">
+    <div class="flex-1">
+      <p class="kicker text-teal">El modelo</p>
+      <h2 class="font-display text-3xl font-bold"><span class="text-cream">Dendra</span> <span class="text-teal">Teo</span></h2>
+      <p class="mt-3">Dendra Teo es un modelo pequeño entrenado con Dendra Foundry: una red que da vida a miles de personajes que recuerdan, duermen y se enseñan unos a otros.</p>
+      <ul class="mt-4 space-y-1 text-sm text-slate-400">
+        <li>◆ Un modelo compartido, una memoria por personaje</li><li>◆ Los personajes consolidan su día mientras duermen</li><li>◆ Hecho para correr en una sola GPU doméstica</li>
+      </ul>
+    </div>
+    <img src="../img/teo.webp" alt="Neurona turquesa con pequeñas luces en sus ramas, una por personaje" loading="lazy" class="card-img object-cover">
+  </article>
+</section>
+
+<!-- STATS -->
+<section class="border-y border-slate-900/10 dark:border-white/10 bg-white/50 dark:bg-ink2/60">
+  <div class="mx-auto max-w-6xl px-4 py-14 grid sm:grid-cols-3 gap-8 text-center">
+    <div class="reveal"><p class="stat">83–91<span class="text-2xl">%</span></p><p class="stat-cap">de las respuestas enseñadas disponibles tras una sola lectura, con cero pasos de entrenamiento</p></div>
+    <div class="reveal"><p class="stat">12<span class="text-2xl">×</span></p><p class="stat-cap">menos pasos de entrenamiento que reentrenar todo, conservando los temas viejos</p></div>
+    <div class="reveal"><p class="stat">100<span class="text-2xl">%</span></p><p class="stat-cap">de las preguntas nunca enseñadas respondidas con “no lo sé” en lugar de adivinar</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: scrollytelling -->
+<section id="how" class="scroll-mt-14" data-stage='{"day": "día · se encienden pocas celdas", "night": "noche · la memoria entra al modelo", "corners": "responde el rincón menos sorprendido", "grow": "crece solo cuando se atasca", "sparse": "solo disparan las de arriba de la línea", "many": "todos los personajes, un reloj"}'>
+  <div class="mx-auto max-w-4xl px-4 pt-24 pb-8 reveal">
+    <p class="kicker text-teal">Cómo funciona</p>
+    <h2 class="h2">Seis ideas del cerebro, cada una medida</h2>
+    <p class="lead">Describimos qué hace cada parte y qué aporta, no la receta. El código es privado mientras avanza el trabajo; las mediciones son públicas.</p>
+  </div>
+  <div class="story mx-auto max-w-6xl px-4 md:grid md:grid-cols-2 md:gap-12">
+    <div class="story-stage hidden md:block" aria-hidden="true">
+      <div class="sticky top-24 h-[70vh] grid place-items-center">
+        <svg id="stage" viewBox="0 0 400 400" class="w-full max-w-md">
+          <defs><radialGradient id="glowA"><stop offset="0" stop-color="#f5a54a"/><stop offset="1" stop-color="#f5a54a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowT"><stop offset="0" stop-color="#6fe3d2"/><stop offset="1" stop-color="#6fe3d2" stop-opacity="0"/></radialGradient></defs>
+          <g id="cells"></g>
+          <g id="rooms" opacity="0"></g>
+          <g id="layer" opacity="0"></g>
+          <text id="stage-label" x="200" y="388" text-anchor="middle" class="fill-slate-400 font-mono" font-size="12"></text>
+        </svg>
+      </div>
+    </div>
+    <div class="story-steps">
+      <article class="step" data-step="day"><span class="step-n">01</span><img src="../img/dot-amber.webp" alt="" class="step-ico"><h3 class="h3">Día: aprender con una lectura</h3><p>Un ejemplo nuevo se lee una vez y se escribe en una pequeña memoria lateral. Solo una fracción mínima de esa memoria se enciende por cada elemento, así que lo nuevo casi no choca con lo viejo. El modelo responde al instante.</p><p class="gain">→ 83–91% de las respuestas enseñadas disponibles en segundos, sin pasos de gradiente</p></article>
+      <article class="step" data-step="night"><span class="step-n">02</span><img src="../img/dot-teal.webp" alt="" class="step-ico"><h3 class="h3">Noche: dormir y soñar</h3><p>Durante el sueño, lo que guarda la memoria pasa al propio modelo. Al mismo tiempo, el modelo ensaya frases que él mismo sueña, y eso protege lo que ya sabía. Luego la memoria se vacía para el día siguiente.</p><p class="gain">→ temas viejos conservados en ~70% sin guardar datos viejos; sin los sueños caen al 11–17%</p></article>
+      <article class="step" data-step="corners"><span class="step-n">03</span><h3 class="h3">Rincones: un lugar para cada tema</h3><p>Cada tema recibe su propio pequeño grupo de neuronas junto a una base congelada. Responde el rincón menos sorprendido por la pregunta. Si todos se sorprenden, el modelo dice que no lo sabe.</p><p class="gain">→ ocho temas seguidos, todos en su mejor nivel; un tema puede borrarse solo</p></article>
+      <article class="step" data-step="grow"><span class="step-n">04</span><h3 class="h3">Crecer solo cuando hace falta</h3><p>El modelo nace pequeño. Solo crece cuando se atasca y no puede absorber lo que ve. Cada crecimiento queda a prueba: si no ayuda, se deshace.</p><p class="gain">→ el modelo queda del tamaño que el material exige, no más</p></article>
+      <article class="step" data-step="sparse"><span class="step-n">05</span><h3 class="h3">Solo disparan las neuronas necesarias</h3><p>Como las neuronas reales, cada una dispara solo cuando su señal es suficientemente fuerte. Las silenciosas se saltan y no gastan cálculo. Esta parte está en curso.</p><p class="gain">→ meta: menos cálculos por palabra, las mismas respuestas</p></article>
+      <article class="step" data-step="many"><span class="step-n">06</span><h3 class="h3">Muchos personajes, un reloj</h3><p>A un ritmo fijo, todos los personajes activos producen su siguiente palabra juntos, en un solo lote. Los que no hablan esperan en RAM o en disco, así que el número de personajes no depende de la memoria de la GPU.</p><p class="gain">→ la memoria de cada personaje baja a 3/8 del original sin perder puntuación</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TEO WORLD -->
+<section class="relative overflow-hidden py-28 mt-16">
+  <div class="parallax-slow absolute inset-0 opacity-25" aria-hidden="true"><img src="../img/teo.webp" alt="" class="w-full h-full object-cover"></div>
+  <div class="relative mx-auto max-w-5xl px-4">
+    <div class="reveal max-w-3xl">
+      <p class="kicker text-teal">Dendra Teo</p>
+      <h2 class="h2">Un modelo pequeño. Miles de personajes. Cada uno recuerda.</h2>
+      <p class="lead">Los mundos de juego necesitan personajes que recuerden lo que les pasó, cambien con el tiempo y transmitan lo que saben. Los modelos grandes son demasiado pesados para correr cientos de ellos. Teo está hecho para el otro extremo: un modelo muy pequeño, compartido por todos, con una memoria compacta por personaje.</p>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-3 gap-4">
+      <div class="mini reveal"><h3 class="h3 text-teal">Recuerdan</h3><p>Cada personaje guarda su propia memoria de los hechos, con línea de tiempo, en lugar de un guion común.</p></div>
+      <div class="mini reveal"><h3 class="h3 text-teal">Duermen</h3><p>De noche los personajes consolidan su día, y lo reciente se vuelve conocimiento duradero.</p></div>
+      <div class="mini reveal"><h3 class="h3 text-teal">Lo transmiten</h3><p>Los padres enseñan a los hijos y los mayores cuentan la vida diaria, y la cultura se extiende por el mundo.</p></div>
+    </div>
+    <div class="mt-12 reveal overflow-x-auto">
+      <table class="tbl">
+        <caption class="text-left mb-3 font-display text-xl">Memoria por personaje (medido en una RTX 3090)</caption>
+        <thead><tr><th>Formato de memoria</th><th>Tamaño vs. original</th><th>Velocidad de lectura, conversaciones largas</th><th>Puntuación</th></tr></thead>
+        <tbody>
+          <tr><td>Original (16 bits)</td><td class="num">100%</td><td class="num">—</td><td class="num">0.9935</td></tr>
+          <tr><td>8 bits</td><td class="num">50%</td><td class="num">referencia</td><td class="num">0.9933</td></tr>
+          <tr class="hl"><td>Claves 8 bits, valores 4 bits (por defecto)</td><td class="num">37.5%</td><td class="num">1.24–1.30×</td><td class="num">0.9938</td></tr>
+          <tr><td>4 bits</td><td class="num">25%</td><td class="num">1.42–1.49×</td><td class="num">0.9844</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Puntuación = acierto de la siguiente palabra en la lección de prueba más difícil. La opción por defecto mantiene la puntuación y usa el 37,5% de la memoria.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="mx-auto max-w-5xl px-4 py-24 scroll-mt-14">
+  <div class="reveal max-w-3xl">
+    <p class="kicker text-amber">Resultados</p>
+    <h2 class="h2">Medido, incluso lo que falló</h2>
+    <p class="lead">Un modelo pequeño aprendiendo un tema que nunca vio, con datos de pregunta y respuesta, promedio de tres semillas. Cada predicción se escribe antes de ejecutar.</p>
+  </div>
+
+  <figure class="chart reveal">
+    <figcaption class="h3">Aprender un tema nuevo</figcaption>
+    <div class="bar"><span class="lbl">Una lectura, sin entrenamiento</span><span class="track"><i style="--v:87%" class="bg-amber"></i></span><b>83–91%</b></div>
+    <div class="bar"><span class="lbl">Tras un sueño (preguntas nuevas)</span><span class="track"><i style="--v:68.5%" class="bg-teal"></i></span><b>66–71%</b></div>
+    <div class="bar"><span class="lbl">Reentrenamiento completo con datos viejos + nuevos</span><span class="track"><i style="--v:76%" class="bg-slate-400"></i></span><b>74–78%</b></div>
+    <p class="note">Una lectura da la respuesta enseñada al instante. Tras el sueño, el modelo responde preguntas que nunca vio casi tan bien como el reentrenamiento completo, sin los datos viejos.</p>
+  </figure>
+
+  <figure class="chart reveal">
+    <figcaption class="h3">Temas viejos tras aprender uno nuevo</figcaption>
+    <div class="bar"><span class="lbl">Sueño con ensayo soñado</span><span class="track"><i style="--v:70%" class="bg-teal"></i></span><b>~70%</b></div>
+    <div class="bar"><span class="lbl">Reentrenamiento completo (referencia)</span><span class="track"><i style="--v:74%" class="bg-slate-400"></i></span><b>~74%</b></div>
+    <div class="bar"><span class="lbl">Sueño sin sueños</span><span class="track"><i style="--v:14%" class="bg-rose-400"></i></span><b>11–17%</b></div>
+    <p class="note">Quita los sueños y el modelo olvida como en un ajuste fino común. Los sueños son lo que protege el conocimiento viejo.</p>
+  </figure>
+
+  <figure class="chart reveal">
+    <figcaption class="h3">Ocho temas seguidos: puntuación del primer tema</figcaption>
+    <svg viewBox="0 0 520 240" class="w-full" role="img" aria-label="Ocho temas seguidos: puntuación del primer tema">
+      <g class="fill-slate-500 font-mono" font-size="11">
+        <text x="30" y="225">1</text><text x="90" y="225">2</text><text x="150" y="225">3</text><text x="210" y="225">4</text><text x="270" y="225">5</text><text x="330" y="225">6</text><text x="390" y="225">7</text><text x="450" y="225">8</text>
+        <text x="0" y="40">79%</text><text x="0" y="205">2%</text>
+      </g>
+      <line x1="30" y1="205" x2="470" y2="205" class="stroke-slate-500/40"/>
+      <path class="draw stroke-teal" fill="none" stroke-width="3" d="M34 40 L94 40 L154 40 L214 40 L274 40 L334 40 L394 40 L454 40"/>
+      <path class="draw stroke-rose-400" fill="none" stroke-width="3" stroke-dasharray="6 5" d="M34 40 L94 92 L154 130 L214 158 L274 178 L334 190 L394 198 L454 201"/>
+      <text x="460" y="34" class="fill-teal font-mono" font-size="11" text-anchor="end">con rincones: sigue en su mejor nivel</text>
+      <text x="460" y="190" class="fill-rose-400 font-mono" font-size="11" text-anchor="end">solo el sueño: 79% → 2%</text>
+    </svg>
+    <p class="note">En una secuencia larga, la receta del sueño sola se desgasta. Los rincones mantienen cada tema en su mejor nivel, en más o menos el tiempo de un ajuste fino común.</p>
+  </figure>
+
+  <div class="grid sm:grid-cols-3 gap-6 mt-10">
+    <div class="mini reveal text-center"><p class="stat text-4xl">+59%</p><p class="stat-cap">de velocidad de entrenamiento con la preparación de datos aparte (16,8 → 26,7 pasos/s)</p></div>
+    <div class="mini reveal text-center"><p class="stat text-4xl">0</p><p class="stat-cap">pasos de entrenamiento para una lección que el modelo ya sabe</p></div>
+    <div class="mini reveal text-center"><p class="stat text-4xl">8/8</p><p class="stat-cap">temas en su mejor nivel en una secuencia de ocho</p></div>
+  </div>
+
+  <aside class="mt-12 reveal rounded-2xl border border-amber/60 bg-amber/5 p-6">
+    <h3 class="h3 text-amber">Lo que no funcionó (todavía)</h3>
+    <ul class="mt-3 space-y-2 list-disc pl-5">
+      <li>Preguntas casi iguales con respuestas distintas: 80–90% memorizado, no 100%.</li><li>Una lectura sola no generaliza; las reglas solo aparecen tras el sueño.</li><li>Una pregunta con otras palabras no encuentra la memoria guardada.</li><li>Hallazgo honesto: el ensayo es lo que protege el conocimiento viejo; el valor de la memoria es la respuesta inmediata.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- LANDSCAPE -->
+<section class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10">
+  <div class="mx-auto max-w-5xl px-4 py-24">
+    <div class="reveal max-w-3xl">
+      <p class="kicker text-teal">Dónde está Dendra</p>
+      <h2 class="h2">Comparado con el trabajo más reciente (2025–2026)</h2>
+      <p class="lead">Dendra es un proyecto pequeño e independiente. Estas son las líneas de investigación más cercanas que conocemos y lo que Dendra aporta a cada una.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 gap-5">
+      <div class="mini reveal"><h3 class="h3">Aprendizaje continuo en LLMs</h3><p>Una revisión de 2026 todavía considera el olvido sin resolver a gran escala. Las herramientas principales son guardar datos viejos para repasar, adaptadores y regularización.</p><p class="gain">Dendra: conserva temas viejos sin guardar datos viejos; el ensayo soñado por el propio modelo ocupa el lugar de ese almacén.</p></div>
+      <div class="mini reveal"><h3 class="h3">Memoria guiada por la sorpresa (Titans, Nested Learning)</h3><p>El trabajo de Google en 2025 usa la sorpresa para decidir qué recuerda una arquitectura nueva durante el uso.</p><p class="gain">Dendra: la sorpresa decide qué rincón responde una pregunta, como capa sobre modelos PyTorch existentes.</p></div>
+      <div class="mini reveal"><h3 class="h3">Repaso en el sueño en redes neuronales</h3><p>Se ha mostrado que un repaso parecido al sueño reduce el olvido en clasificadores y redes recurrentes (2022–2026).</p><p class="gain">Dendra: lleva el sueño con ensayo soñado a modelos de lenguaje y lo mide contra su propia red lesionada.</p></div>
+      <div class="mini reveal"><h3 class="h3">Modelos de lenguaje para personajes de juego</h3><p>Las demostraciones de 2026 en el dispositivo usan modelos de 2 a 4 mil millones de parámetros; la memoria por personaje sigue siendo casi solo investigación.</p><p class="gain">Teo: apunta a un modelo cientos de veces más pequeño, compartido por muchos personajes, cada uno con su memoria compacta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="mx-auto max-w-5xl px-4 py-24 scroll-mt-14">
+  <div class="reveal max-w-3xl">
+    <p class="kicker text-amber">Hoja de ruta</p>
+    <h2 class="h2">Qué está listo, qué se está validando, qué viene después</h2>
+  </div>
+  <div class="mt-10 grid md:grid-cols-3 gap-5">
+    <div class="mini reveal"><h3 class="h3"><span class="chip ok">✓</span> Listo y medido</h3><ul class="road"><li>Memoria de una lectura</li><li>Sueño con ensayo soñado</li><li>Rincones y “no lo sé”</li><li>Borrar un tema por separado</li><li>Currículo con crecimiento a prueba</li><li>Preparación de datos rápida</li><li>Neuronas conectadas solo a sus vecinas</li><li>Poda por uso real</li><li>Paginación del contexto para muchos personajes</li></ul></div>
+    <div class="mini reveal"><h3 class="h3"><span class="chip mid">◐</span> Hecho, en validación</h3><ul class="road"><li>Disparo dinámico: solo calculan las neuronas necesarias</li><li>Neuronas nuevas nacidas de la novedad</li><li>Opciones de precisión (8 bits, 4 bits)</li><li>Currículo completo de Dendra Teo</li></ul></div>
+    <div class="mini reveal"><h3 class="h3"><span class="chip next">○</span> Planeado</h3><ul class="road"><li>Enrutamiento por área: solo calcula el área llamada</li><li>Lotes agrupados por área activa</li><li>Sentidos y acciones además de texto</li></ul></div>
+  </div>
+</section>
+
+<!-- COMPUTE -->
+<section class="relative overflow-hidden py-28">
+  <div class="parallax-slow absolute inset-0 opacity-30" aria-hidden="true"><img src="../img/foundry.webp" alt="" class="w-full h-full object-cover"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-5xl px-4 text-slate-200">
+    <div class="reveal max-w-3xl">
+      <p class="kicker text-amber">Por qué importa la capacidad de cómputo</p>
+      <h2 class="h2 text-white">Todo lo anterior corre en una sola GPU doméstica.</h2>
+      <p class="lead text-slate-300">Cada resultado de esta página viene de una RTX 3090 y un solo desarrollador. Las ideas funcionan a pequeña escala; la pregunta abierta es hasta dónde llegan. Más cómputo la responde directamente.</p>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 gap-5">
+      <div class="mini-dark reveal"><h3 class="h3 text-amber">Escalar la evidencia</h3><p>Repetir las pruebas de sueño y rincones desde decenas de millones hasta miles de millones de parámetros, para ver dónde se mantienen las ganancias.</p></div>
+      <div class="mini-dark reveal"><h3 class="h3 text-amber">Más semillas, pruebas estándar</h3><p>Ejecutar cada prueba con muchas semillas y en benchmarks públicos de aprendizaje continuo, para que otros puedan comparar.</p></div>
+      <div class="mini-dark reveal"><h3 class="h3 text-amber">Terminar Teo</h3><p>Entrenar a Dendra Teo por todo su currículo y medir miles de personajes corriendo a la vez.</p></div>
+      <div class="mini-dark reveal"><h3 class="h3 text-amber">Ciclos más rápidos, más ideas probadas</h3><p>Hoy un experimento puede ocupar la GPU durante horas. Ejecutar en paralelo significa probar cada idea del cerebro en días, no semanas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="mx-auto max-w-5xl px-4 py-24">
+  <div class="reveal max-w-3xl"><p class="kicker text-teal">Principios</p><h2 class="h2">Cómo trabajamos</h2></div>
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="mini reveal"><h3 class="h3">Compararse consigo mismo</h3><p>Un mecanismo se juzga contra la misma red sin esa parte, no contra un modelo más grande.</p></div>
+    <div class="mini reveal"><h3 class="h3">Predecir primero</h3><p>Cada número esperado se escribe antes de ejecutar, para que el resultado no se reinterprete después.</p></div>
+    <div class="mini reveal"><h3 class="h3">Publicar los fallos</h3><p>Lo que no funcionó aparece junto a lo que sí.</p></div>
+    <div class="mini reveal"><h3 class="h3">Nada escrito a mano</h3><p>El comportamiento viene de la enseñanza y los datos, no de reglas escritas en el código.</p></div>
+  </div>
+  <div class="mt-14 reveal">
+    <h3 class="h3">Referencias y trabajos relacionados</h3>
+    <ul class="mt-3 space-y-1 text-sm refs">
+      <li><a href="https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/">Behrouz &amp; Mirrokni, Nested Learning (NeurIPS 2025)</a></li>
+      <li><a href="https://doi.org/10.1038/s41467-022-34938-7">Tadros et al., Sleep-like unsupervised replay reduces catastrophic forgetting (Nature Communications, 2022)</a></li>
+      <li><a href="https://arxiv.org/abs/2508.14081">Kubo, Delanois &amp; Bazhenov, Toward Lifelong Learning in Equilibrium Propagation (2025)</a></li>
+      <li><a href="https://arxiv.org/abs/2603.12658">Continual learning for large language models, survey (2026)</a></li>
+      <li><a href="https://arxiv.org/abs/2511.10277">Fixed-Persona SLMs with Modular Memory for NPC dialogue (2025)</a></li>
+      <li><a href="https://arxiv.org/abs/2402.13516">ProSparse, activation sparsity in LLMs (2024)</a></li>
+      <li><a href="https://arxiv.org/abs/2312.12456">PowerInfer, hot and cold neurons (2023)</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4201815">Prediction error and memory updating (2014)</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-slate-900/10 dark:border-white/10">
+  <div class="mx-auto max-w-6xl px-4 py-10 flex flex-col sm:flex-row gap-4 sm:items-center justify-between text-sm text-slate-500 dark:text-slate-400">
+    <p>Los resultados son públicos. El código es privado durante el desarrollo.</p>
+    <p class="font-mono">Dendra Foundry <span class="text-amber">trains</span> Dendra Teo · <a class="underline" href="https://github.com/erycson/Dendra">GitHub</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

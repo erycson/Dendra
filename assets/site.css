@@ -1,0 +1,92 @@
+/* Dendra site: components, scroll-driven animations (CSS first, JS fallback in site.js) */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+h1, h2, h3, .font-display { font-family: "Space Grotesk", system-ui, sans-serif; }
+.font-mono, .stat, .num, .kicker { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.btn { display: inline-flex; align-items: center; padding: .7rem 1.2rem; border-radius: .7rem; font-weight: 600; box-shadow: 0 0 28px -6px currentColor; transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.lang { padding: .2rem .45rem; border-radius: .4rem; opacity: .65; }
+.lang.cur { opacity: 1; background: rgba(111,227,210,.18); }
+
+.kicker { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; }
+.h2 { margin-top: .6rem; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.15; }
+.h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .4rem; }
+.lead { margin-top: 1rem; font-size: 1.1rem; line-height: 1.7; opacity: .9; }
+.gain { margin-top: .8rem; font-family: "JetBrains Mono", monospace; font-size: .85rem; color: #f5a54a; }
+
+.card { display: flex; gap: 1rem; align-items: center; padding: 1.75rem; border-radius: 1.25rem; border: 1px solid rgba(255,255,255,.08); }
+.card-img { width: 42%; max-width: 220px; aspect-ratio: 1; border-radius: 1rem; mix-blend-mode: screen; }
+@media (max-width: 520px) { .card { flex-direction: column-reverse; } .card-img { width: 60%; } }
+
+.stat { font-size: clamp(3rem, 7vw, 4.5rem); font-weight: 600; line-height: 1; }
+.stat-cap { margin-top: .6rem; opacity: .8; }
+
+.mini { padding: 1.4rem; border-radius: 1rem; background: rgba(255,255,255,.6); border: 1px solid rgba(15,23,42,.08); }
+.dark .mini { background: rgba(11,20,38,.75); border-color: rgba(255,255,255,.08); }
+.mini-dark { padding: 1.4rem; border-radius: 1rem; background: rgba(6,12,24,.7); border: 1px solid rgba(245,165,74,.25); }
+
+/* story */
+.story-steps .step { min-height: 75vh; display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; opacity: .35; transition: opacity .4s; }
+.story-steps .step.on { opacity: 1; }
+.step-n { font-family: "JetBrains Mono", monospace; color: #6fe3d2; font-size: .85rem; }
+.step-ico { width: 64px; height: 64px; border-radius: 999px; margin: .6rem 0; }
+@media (max-width: 767px) { .story-steps .step { min-height: auto; opacity: 1; padding: 2.5rem 0; border-bottom: 1px solid rgba(127,127,127,.15); } }
+
+/* table */
+.tbl { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tbl th, .tbl td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid rgba(127,127,127,.2); }
+.tbl th { font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+.tbl .num { font-family: "JetBrains Mono", monospace; }
+.tbl tr.hl td { color: #6fe3d2; }
+
+/* charts */
+.chart { margin-top: 3rem; padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(127,127,127,.18); }
+.bar { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr 4.8rem; gap: .8rem; align-items: center; margin: .9rem 0; }
+.bar .lbl { font-size: .92rem; }
+.bar b { font-family: "JetBrains Mono", monospace; text-align: right; }
+.track { height: 14px; border-radius: 999px; background: rgba(127,127,127,.15); overflow: hidden; }
+.track i { display: block; height: 100%; width: var(--v); border-radius: 999px; transform-origin: left; }
+.note { margin-top: 1rem; font-size: .9rem; opacity: .75; }
+@media (max-width: 560px) { .bar { grid-template-columns: 1fr 4.5rem; } .bar .lbl { grid-column: 1 / -1; } }
+.draw { stroke-dasharray: 600; stroke-dashoffset: 0; }
+
+.chip { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; font-size: .8rem; margin-right: .3rem; }
+.chip.ok { background: rgba(111,227,210,.2); color: #6fe3d2; }
+.chip.mid { background: rgba(245,165,74,.2); color: #f5a54a; }
+.chip.next { background: rgba(148,163,184,.2); color: #94a3b8; }
+.road { margin-top: .6rem; font-size: .92rem; line-height: 1.8; }
+.refs a { text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
+.refs a:hover { color: #6fe3d2; }
+
+/* reading progress bar */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, #f5a54a, #6fe3d2); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+/* ---------- scroll-driven animations (native) ---------- */
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .track i { animation: fill linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+  .draw { animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+  .hero-bg { animation: hero-par linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  .hero-text { animation: hero-fade linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+  .scroll-hint { animation: hero-fade linear both; animation-timeline: scroll(root); animation-range: 0 20vh; }
+  .parallax-slow { animation: par linear both; animation-timeline: view(); }
+  html.sd .js-reveal { opacity: 1 !important; transform: none !important; }
+}
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+@keyframes hero-par { to { transform: translateY(30vh) scale(1.08); } }
+@keyframes hero-fade { to { opacity: 0; transform: translateY(-60px); } }
+@keyframes par { from { transform: translateY(-12%) scale(1.15); } to { transform: translateY(12%) scale(1.15); } }
+
+/* JS fallback states */
+.js-reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+.js-reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js-reveal { opacity: 1; transform: none; }
+}

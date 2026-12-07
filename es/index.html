@@ -156,7 +156,7 @@
       <article class="step" data-step="night"><span class="step-n">02</span><img src="../img/dot-teal.webp" alt="" class="step-ico"><h3 class="h3">Noche: dormir y soñar</h3><p>Durante el sueño, lo que guarda la memoria pasa al propio modelo. Al mismo tiempo, el modelo ensaya frases que él mismo sueña, y eso protege lo que ya sabía. Luego la memoria se vacía para el día siguiente.</p><p class="gain">→ temas viejos conservados en ~70% sin guardar datos viejos; sin los sueños caen al 11–17%</p></article>
       <article class="step" data-step="corners"><span class="step-n">03</span><h3 class="h3">Rincones: un lugar para cada tema</h3><p>Cada tema recibe su propio pequeño grupo de neuronas junto a una base congelada. Responde el rincón menos sorprendido por la pregunta. Si todos se sorprenden, el modelo dice que no lo sabe.</p><p class="gain">→ ocho temas seguidos, todos en su mejor nivel; un tema puede borrarse solo</p></article>
       <article class="step" data-step="grow"><span class="step-n">04</span><h3 class="h3">Crecer solo cuando hace falta</h3><p>El modelo nace pequeño. Solo crece cuando se atasca y no puede absorber lo que ve. Cada crecimiento queda a prueba: si no ayuda, se deshace.</p><p class="gain">→ el modelo queda del tamaño que el material exige, no más</p></article>
-      <article class="step" data-step="sparse"><span class="step-n">05</span><h3 class="h3">Solo disparan las neuronas necesarias</h3><p>Como las neuronas reales, cada una dispara solo cuando su señal es suficientemente fuerte. Las silenciosas se saltan y no gastan cálculo. Esta parte está en curso.</p><p class="gain">→ meta: menos cálculos por palabra, las mismas respuestas</p></article>
+      <article class="step" data-step="sparse"><span class="step-n">05</span><h3 class="h3">Solo disparan las neuronas necesarias</h3><p>Como las neuronas reales, cada una dispara solo cuando su señal es suficientemente fuerte. Las silenciosas se saltan y no gastan cálculo.</p><p class="gain">→ misma calidad; 63% del trabajo de neuronas saltado; entrenamiento 1,1–1,4× más rápido</p></article>
       <article class="step" data-step="many"><span class="step-n">06</span><h3 class="h3">Muchos personajes, un reloj</h3><p>A un ritmo fijo, todos los personajes activos producen su siguiente palabra juntos, en un solo lote. Los que no hablan esperan en RAM o en disco, así que el número de personajes no depende de la memoria de la GPU.</p><p class="gain">→ la memoria de cada personaje baja a 3/8 del original sin perder puntuación</p></article>
     </div>
   </div>
@@ -246,6 +246,35 @@
   </aside>
 </section>
 
+<!-- SPEED -->
+<section id="speed" class="mx-auto max-w-5xl px-4 pb-24 scroll-mt-14">
+  <div class="reveal max-w-3xl">
+    <p class="kicker text-teal">Velocidad</p>
+    <h2 class="h2">Más rápido porque calcula menos</h2>
+    <p class="lead">Medido en una RTX 3090 con muchos personajes hablando a la vez, frente a nuestra propia versión anterior del mismo sistema.</p>
+  </div>
+  <div class="grid sm:grid-cols-3 gap-6 mt-10">
+    <div class="mini reveal text-center"><p class="stat text-4xl">7.5×</p><p class="stat-cap">más salida por segundo que la versión anterior, todo activado (512 personajes)</p></div>
+    <div class="mini reveal text-center"><p class="stat text-4xl">4,096</p><p class="stat-cap">personajes atendidos a la vez en una sola GPU doméstica</p></div>
+    <div class="mini reveal text-center"><p class="stat text-4xl">2.64M</p><p class="stat-cap">tokens por segundo sumando todos los personajes a ese tamaño</p></div>
+  </div>
+  <figure class="chart reveal">
+    <figcaption class="h3">Rendimiento vs. nuestra versión anterior (512 personajes)</figcaption>
+    <div class="bar"><span class="lbl">Escuchar (leer la entrada)</span><span class="track"><i style="--v:96%" class="bg-teal"></i></span><b>7.3×</b></div>
+    <div class="bar"><span class="lbl">Escribir (generar)</span><span class="track"><i style="--v:100%" class="bg-teal"></i></span><b>7.6×</b></div>
+    <div class="bar"><span class="lbl">Versión anterior</span><span class="track"><i style="--v:13%" class="bg-slate-400"></i></span><b>1×</b></div>
+    <p class="note">La ganancia viene de la memoria compacta por personaje, la consolidación en el sueño, el procesamiento en grupo y saltarse el trabajo innecesario.</p>
+  </figure>
+  <figure class="chart reveal">
+    <figcaption class="h3">Solo calculan las neuronas necesarias</figcaption>
+    <div class="bar"><span class="lbl">Trabajo de neuronas saltado, sin perder puntuación</span><span class="track"><i style="--v:63%" class="bg-amber"></i></span><b>63%</b></div>
+    <div class="bar"><span class="lbl">Etapa de neuronas, 1.024 personajes</span><span class="track"><i style="--v:100%" class="bg-amber"></i></span><b>1.4–2.8×</b></div>
+    <div class="bar"><span class="lbl">Paso completo de escuchar</span><span class="track"><i style="--v:57%" class="bg-amber"></i></span><b>1.5–1.7×</b></div>
+    <div class="bar"><span class="lbl">Entrenamiento con disparo dinámico</span><span class="track"><i style="--v:44%" class="bg-amber"></i></span><b>1.1–1.4×</b></div>
+    <p class="note">Aún abierto: al escribir, el paso completo queda casi igual (~1,0×), y el reloj con la compuerta totalmente entrenada llega con el próximo modelo de Teo.</p>
+  </figure>
+</section>
+
 <!-- LANDSCAPE -->
 <section class="bg-white/50 dark:bg-ink2/60 border-y border-slate-900/10 dark:border-white/10">
   <div class="mx-auto max-w-5xl px-4 py-24">
@@ -270,8 +299,8 @@
     <h2 class="h2">Qué está listo, qué se está validando, qué viene después</h2>
   </div>
   <div class="mt-10 grid md:grid-cols-3 gap-5">
-    <div class="mini reveal"><h3 class="h3"><span class="chip ok">✓</span> Listo y medido</h3><ul class="road"><li>Memoria de una lectura</li><li>Sueño con ensayo soñado</li><li>Rincones y “no lo sé”</li><li>Borrar un tema por separado</li><li>Currículo con crecimiento a prueba</li><li>Preparación de datos rápida</li><li>Neuronas conectadas solo a sus vecinas</li><li>Poda por uso real</li><li>Paginación del contexto para muchos personajes</li></ul></div>
-    <div class="mini reveal"><h3 class="h3"><span class="chip mid">◐</span> Hecho, en validación</h3><ul class="road"><li>Disparo dinámico: solo calculan las neuronas necesarias</li><li>Neuronas nuevas nacidas de la novedad</li><li>Opciones de precisión (8 bits, 4 bits)</li><li>Currículo completo de Dendra Teo</li></ul></div>
+    <div class="mini reveal"><h3 class="h3"><span class="chip ok">✓</span> Listo y medido</h3><ul class="road"><li>Disparo dinámico: solo calculan las neuronas necesarias</li><li>Memoria de una lectura</li><li>Sueño con ensayo soñado</li><li>Rincones y “no lo sé”</li><li>Borrar un tema por separado</li><li>Currículo con crecimiento a prueba</li><li>Preparación de datos rápida</li><li>Neuronas conectadas solo a sus vecinas</li><li>Poda por uso real</li><li>Paginación del contexto para muchos personajes</li></ul></div>
+    <div class="mini reveal"><h3 class="h3"><span class="chip mid">◐</span> Hecho, en validación</h3><ul class="road"><li>Compuerta de neuronas por palabra</li><li>Neuronas nuevas nacidas de la novedad</li><li>Opciones de precisión (8 bits, 4 bits)</li><li>Currículo completo de Dendra Teo</li></ul></div>
     <div class="mini reveal"><h3 class="h3"><span class="chip next">○</span> Planeado</h3><ul class="road"><li>Enrutamiento por área: solo calcula el área llamada</li><li>Lotes agrupados por área activa</li><li>Sentidos y acciones además de texto</li></ul></div>
   </div>
 </section>
